@@ -34,10 +34,7 @@ multi-container-app/
 │   ├── Dockerfile              # Container config for backend
 │   ├── main.py                 # FastAPI application
 │   ├── requirements.txt         # Python dependencies
-│   └── main-file-explanation.md # Backend documentation
-│
-├── db/
-│   └── (Database volume mounted here)
+│  
 │
 ├── docker-compose.yml          # Orchestration configuration
 ├── README.md                   # This file
