@@ -1,0 +1,37 @@
+services:
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"           # host:container
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "8070:8000"       # host:container (FastAPI runs on 8000 inside)
+    environment:
+      DB_HOST: mysql      # matches the service name below
+      DB_USER: root
+      DB_PASSWORD: root@123
+      DB_NAME: tododb
+    depends_on:
+      mysql:
+        condition: service_healthy 
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"       # MySQL default port
+    environment:
+      MYSQL_ROOT_PASSWORD: root@123
+      MYSQL_DATABASE: tododb
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot@123"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s   # give MySQL time to initialize on first boot
+    volumes:
+      - /home/srn/Documents/devops/associateDevopscV/2DockerLab/multi-container-app/sql-data:/var/lib/mysql

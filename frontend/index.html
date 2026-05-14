@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <p class="label">// workspace for srn</p>
+    <h1>My <span>Todos</span></h1>
+  </header>
+
+  <div class="input-row">
+    <input type="text" id="todo-input" placeholder="What needs to be done?" />
+    <button class="add-btn" onclick="addTodo()">+ ADD</button>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="stats">
+    <div>TOTAL &nbsp;<span id="count-total">0</span></div>
+    <div>DONE &nbsp;<span id="count-done">0</span></div>
+    <div>LEFT &nbsp;<span id="count-left">0</span></div>
+  </div>
+
+  <div id="todo-list"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

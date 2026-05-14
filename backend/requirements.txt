@@ -1,0 +1,14 @@
+# FastAPI - Modern Python web framework for building REST APIs with automatic documentation
+fastapi
+
+# Uvicorn - ASGI server that runs FastAPI applications and handles HTTP requests
+uvicorn
+
+# SQLAlchemy - Object-relational mapping (ORM) library for database interactions and query building
+sqlalchemy
+
+# mysql-connector-python - Official MySQL driver to connect and communicate with MySQL databases
+mysql-connector-python
+
+# Pydantic - Data validation and serialization library using Python type hints for request/response models
+pydantic
